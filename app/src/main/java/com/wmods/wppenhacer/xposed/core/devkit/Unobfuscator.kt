@@ -246,7 +246,7 @@ object Unobfuscator {
             findFirstMethodUsingStrings(
                 classLoader,
                 StringMatchType.Contains,
-                "SharedMessageProcessor/handlePlaintext"
+                "SharedMessageProcessor/handlePlaintext key="
             )
                 ?: throw NoSuchMethodException("SharedMessageProcessor/handlePlaintext method not found")
         }
@@ -856,11 +856,14 @@ object Unobfuscator {
                     addInvoke(DexSignUtil.getMethodDescriptor(setShowAsAction))
                 }
             }
-            val result = methodData.stream().filter { m ->
+            val fMessageName = loadFMessageClass(classLoader).name
+            val candidates = methodData.filter { m ->
                 m.paramCount > 1 && m.paramTypeNames.contains(Menu::class.java.name)
-            }.findFirst()
-            if (!result.isPresent) throw Exception("ViewOnceDownloadMenu method not found")
-            result.get().getMethodInstance(classLoader)
+            }
+            val result = candidates.firstOrNull { it.paramTypeNames.contains(fMessageName) }
+                ?: candidates.firstOrNull()
+                ?: throw Exception("ViewOnceDownloadMenu method not found")
+            result.getMethodInstance(classLoader)
         }
     }
 
@@ -903,7 +906,7 @@ object Unobfuscator {
                 Modifier.isStatic(it.modifiers)
                         && it.returnType == Any::class.java
                         && types.size >= 4
-                        && types[1] == propsClass
+                        && propsClass in types.take(3)
                         && types[types.size - 2] == Int::class.javaPrimitiveType
                         && types[types.size - 1] == Boolean::class.javaPrimitiveType
             }
@@ -3548,11 +3551,17 @@ object Unobfuscator {
 
     fun loadPinChatHandlerMethod(classLoader: ClassLoader): Method {
         return UnobfuscatorCache.getInstance().getMethod(classLoader) {
-            findFirstMethodUsingStrings(
+            val method = findFirstMethodUsingStrings(
                 classLoader,
                 StringMatchType.Contains,
                 "PinChatHandler/setArchive"
             ) ?: throw NoSuchMethodException("PinChatHandler method not found")
+            if (method.parameterTypes.contains(List::class.java)) return@getMethod method
+            method.declaringClass.declaredMethods.singleOrNull {
+                Modifier.isStatic(it.modifiers) && it.parameterTypes.contentEquals(
+                    arrayOf(method.declaringClass, List::class.java)
+                )
+            } ?: throw NoSuchMethodException("PinChatHandler method not found")
         }
     }
 
@@ -3747,17 +3756,28 @@ object Unobfuscator {
     fun loadAntiRevokeFStatusMethod(classLoader: ClassLoader): Method {
         return UnobfuscatorCache.getInstance().getMethod(classLoader) {
             val fStatusKeyClass = loadFStatusKeyClass(classLoader)
-            val clazz = findFirstClassUsingStrings(
-                classLoader,
-                StringMatchType.Contains,
-                "RevokeStatusManager/failed"
-            )
+            val clazz = bridge.findClass {
+                matcher {
+                    anyOf {
+                        match { usingStrings("RevokeStatusManager/failed") }
+                        match {
+                            addUsingString(
+                                "RevokeStatusManager/cannot resolve authenticated revoke poster",
+                                StringMatchType.StartsWith
+                            )
+                        }
+                    }
+                }
+            }.single().getInstance(classLoader)
             // Older versions compile the store result enum into boxed Integer constants.
-            clazz!!.declaredMethods.firstOrNull { method ->
+            val candidates = clazz.declaredMethods.filter { method ->
                 (Enum::class.java.isAssignableFrom(method.returnType) ||
                     method.returnType == Int::class.javaObjectType) &&
                     method.parameterTypes.count { fStatusKeyClass.isAssignableFrom(it) } >= 2
-            } ?: throw Exception("Revoke FStatus method not found")
+            }
+            candidates.firstOrNull { Modifier.isStatic(it.modifiers) }
+                ?: candidates.firstOrNull()
+                ?: throw Exception("Revoke FStatus method not found")
         }
     }
 
@@ -4068,10 +4088,15 @@ object Unobfuscator {
             ) ?: throw RuntimeException("StickerStyle class not found")
             styleClass.declaredConstructors.single { constructor ->
                 val types = constructor.parameterTypes
-                types.size == 5 &&
-                        types[0].isEnum &&
-                        types[1] == Int::class.javaPrimitiveType &&
-                        types.drop(2).all { it == Boolean::class.javaPrimitiveType }
+                val rest = if (types.getOrNull(1) == Float::class.javaPrimitiveType) {
+                    types.drop(2)
+                } else {
+                    types.drop(1)
+                }
+                types.firstOrNull()?.isEnum == true &&
+                        rest.size == 4 &&
+                        rest[0] == Int::class.javaPrimitiveType &&
+                        rest.drop(1).all { it == Boolean::class.javaPrimitiveType }
             }
         }
     }
