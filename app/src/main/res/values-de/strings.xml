@@ -381,8 +381,12 @@
     <string name="grant_media_read">Medien lesen erlauben</string>
     <string name="grant_reading_of_contacts">Lesen von Kontakten erlauben</string>
     <string name="local_download">Lokaler Download</string>
-    <string name="show_menu_buttons_as_icons">Menü-Buttons als Symbole anzeigen</string>
-    <string name="show_menu_buttons_as_icons_sum">Zeigt auf dem Startbildschirm Symbole zum Zugriff auf Menüs an</string>
+    <string name="home_buttons">Buttons des Startbildschirms anordnen</string>
+    <string name="home_buttons_sum">Reihenfolge der Buttons und ihren Platz in der oberen Leiste festlegen</string>
+    <string name="home_buttons_message">Zum Ändern der Reihenfolge ziehen. Aktiviere die Buttons, die in der oberen Leiste bleiben sollen; die anderen kommen ins Menü.</string>
+    <string name="home_buttons_toolbar">In der oberen Leiste</string>
+    <string name="home_buttons_menu">Im Menü</string>
+    <string name="home_buttons_empty">Es sind keine Buttons aktiviert. Aktiviere mindestens einen, um sie anzuordnen.</string>
     <string name="starting_cache">Starte Hook-Cache-Erstellung in WhatsApp. Dies kann eine Weile dauern.</string>
     <string name="bridge_error">Bridge fehlgeschlagen: Aktivieren Sie das System-Framework in LSPosed und starten Sie das Gerät neu</string>
     <string name="disable_battery_optimization">Batterieoptimierung deaktivieren</string>

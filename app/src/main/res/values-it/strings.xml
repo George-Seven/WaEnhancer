@@ -381,8 +381,12 @@
     <string name="grant_media_read">Concedi la lettura dei media</string>
     <string name="grant_reading_of_contacts">Concedi la lettura dei Contatti</string>
     <string name="local_download">Percorso di download</string>
-    <string name="show_menu_buttons_as_icons">Mostra pulsanti menù come icone</string>
-    <string name="show_menu_buttons_as_icons_sum">Mostra i pulsanti del menù come icone nella parte superiore della Home, per un facile accesso</string>
+    <string name="home_buttons">Organizza i pulsanti della Home</string>
+    <string name="home_buttons_sum">Scegli l\'ordine dei pulsanti e quali restano nella barra superiore</string>
+    <string name="home_buttons_message">Trascina per cambiare l\'ordine. Attiva i pulsanti da tenere nella barra superiore; gli altri vanno nel menù.</string>
+    <string name="home_buttons_toolbar">Nella barra superiore</string>
+    <string name="home_buttons_menu">Nel menù</string>
+    <string name="home_buttons_empty">Nessun pulsante è attivo. Attivane almeno uno per organizzarli.</string>
     <string name="starting_cache">Avvio hook cache in WhatsApp. Potrebbe volerci un po\' di tempo.</string>
     <string name="bridge_error">Bridge non riuscito: Abilita il framework di sistema in LSPosed e riavvia il dispositivo</string>
     <string name="disable_battery_optimization">Disabilita Ottimizzazione Batteria</string>

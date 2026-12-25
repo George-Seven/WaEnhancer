@@ -389,8 +389,12 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="grant_media_read">Akses media</string>
     <string name="grant_reading_of_contacts">Akses kontak</string>
     <string name="local_download">Lokasi Unduhan</string>
-    <string name="show_menu_buttons_as_icons">Tombol Menu Ikon</string>
-    <string name="show_menu_buttons_as_icons_sum">Tampilkan tombol menu di layar beranda sebagai ikon untuk memudahkan akses ke tombol tersebut</string>
+    <string name="home_buttons">Atur tombol layar beranda</string>
+    <string name="home_buttons_sum">Pilih urutan tombol dan tombol mana yang tetap di bilah atas</string>
+    <string name="home_buttons_message">Seret untuk mengubah urutan. Aktifkan tombol yang ingin tetap di bilah atas; yang lain masuk ke menu.</string>
+    <string name="home_buttons_toolbar">Di bilah atas</string>
+    <string name="home_buttons_menu">Di menu</string>
+    <string name="home_buttons_empty">Tidak ada tombol yang aktif. Aktifkan setidaknya satu untuk mengaturnya.</string>
     <string name="starting_cache">Muat ulang cache di WhatsApp. Ini mungkin memerlukan waktu cukup lama.</string>
     <string name="bridge_error">Bridge Gagal: Aktifkan Kerangka Sistem di LSPosed dan reboot perangkat</string>
     <string name="disable_battery_optimization">Nonaktifkan Pengoptimalan Baterai</string>

@@ -381,8 +381,12 @@
     <string name="grant_media_read">Medya Okuma Yetkisi Ver</string>
     <string name="grant_reading_of_contacts">Kişileri Okuma İzni Ver</string>
     <string name="local_download">Yerel İndirme</string>
-    <string name="show_menu_buttons_as_icons">Menü düğmelerini simge olarak göster</string>
-    <string name="show_menu_buttons_as_icons_sum">Kolay erişim için ana ekrandaki menü düğmelerini simge olarak gösterir</string>
+    <string name="home_buttons">Ana ekran düğmelerini düzenle</string>
+    <string name="home_buttons_sum">Düğmelerin sırasını ve hangilerinin üst çubukta kalacağını seçin</string>
+    <string name="home_buttons_message">Sırayı değiştirmek için sürükleyin. Üst çubukta kalacak düğmeleri açın; diğerleri menüye gider.</string>
+    <string name="home_buttons_toolbar">Üst çubukta</string>
+    <string name="home_buttons_menu">Menüde</string>
+    <string name="home_buttons_empty">Etkin düğme yok. Düzenlemek için en az birini etkinleştirin.</string>
     <string name="starting_cache">WhatsApp\'ta kanca önbelleği başlatılıyor. Bu biraz zaman alabilir.</string>
     <string name="bridge_error">Köprü hatası: LSPosed\'te Sistem Çerçevesini etkinleştirin ve cihazı yeniden başlatın</string>
     <string name="disable_battery_optimization">Pil Optimizasyonunu Devre Dışı Bırak</string>

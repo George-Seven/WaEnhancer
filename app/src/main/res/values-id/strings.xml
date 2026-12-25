@@ -392,8 +392,12 @@ Saat Anda mengaktifkan bekukan \"terakhir dilihat dan online\", Anda tidak dapat
     <string name="grant_media_read">Beri izin membaca media</string>
     <string name="grant_reading_of_contacts">Beri izin membaca kontak</string>
     <string name="local_download">Unduhan Lokal</string>
-    <string name="show_menu_buttons_as_icons">Tampilkan tombol menu sebagai ikon</string>
-    <string name="show_menu_buttons_as_icons_sum">Menampilkan tombol menu di layar beranda sebagai ikon agar mudah diakses</string>
+    <string name="home_buttons">Atur tombol layar beranda</string>
+    <string name="home_buttons_sum">Pilih urutan tombol dan tombol mana yang tetap di bilah atas</string>
+    <string name="home_buttons_message">Seret untuk mengubah urutan. Aktifkan tombol yang ingin tetap di bilah atas; yang lain masuk ke menu.</string>
+    <string name="home_buttons_toolbar">Di bilah atas</string>
+    <string name="home_buttons_menu">Di menu</string>
+    <string name="home_buttons_empty">Tidak ada tombol yang aktif. Aktifkan setidaknya satu untuk mengaturnya.</string>
     <string name="starting_cache">Memulai cache hook di WhatsApp. Ini mungkin membutuhkan waktu.</string>
     <string name="bridge_error">Jembatan gagal: Aktifkan Kerangka Kerja Sistem di Lposed dan mulai ulang perangkat</string>
     <string name="disable_battery_optimization">Nonaktifkan pengoptimalan baterai</string>

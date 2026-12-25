@@ -381,8 +381,12 @@
     <string name="grant_media_read">Accorder la lecture aux médias</string>
     <string name="grant_reading_of_contacts">Accorder la lecture des contacts</string>
     <string name="local_download">Téléchargement local</string>
-    <string name="show_menu_buttons_as_icons">Afficher les boutons de menu sous forme d\'icônes</string>
-    <string name="show_menu_buttons_as_icons_sum">Affiche les boutons de menu sur l\'écran d\'accueil sous forme d\'icônes pour y accéder facilement</string>
+    <string name="home_buttons">Organiser les boutons de l\'accueil</string>
+    <string name="home_buttons_sum">Choisissez l\'ordre des boutons et ceux qui restent dans la barre supérieure</string>
+    <string name="home_buttons_message">Faites glisser pour changer l\'ordre. Activez les boutons à garder dans la barre supérieure ; les autres vont dans le menu.</string>
+    <string name="home_buttons_toolbar">Dans la barre supérieure</string>
+    <string name="home_buttons_menu">Dans le menu</string>
+    <string name="home_buttons_empty">Aucun bouton n\'est activé. Activez-en au moins un pour les organiser.</string>
     <string name="starting_cache">Démarrage du cache de hook dans WhatsApp. Cela peut prendre un certain temps.</string>
     <string name="bridge_error">Échec du pont : activez Système Framework dans Lsposed et redémarrez l\'appareil</string>
     <string name="disable_battery_optimization">Désactiver l\'optimisation de la batterie</string>

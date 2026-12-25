@@ -381,8 +381,12 @@
     <string name="grant_media_read">Разрешить чтение медиа</string>
     <string name="grant_reading_of_contacts">Разрешить чтение контактов</string>
     <string name="local_download">Локальная загрузка</string>
-    <string name="show_menu_buttons_as_icons">Отображать кнопки меню в виде значков</string>
-    <string name="show_menu_buttons_as_icons_sum">Отображает кнопки меню на главном экране в виде значков для быстрого доступа к ним</string>
+    <string name="home_buttons">Расположение кнопок главного экрана</string>
+    <string name="home_buttons_sum">Выберите порядок кнопок и какие из них останутся на верхней панели</string>
+    <string name="home_buttons_message">Перетаскивайте, чтобы изменить порядок. Включите кнопки, которые должны быть на верхней панели; остальные попадут в меню.</string>
+    <string name="home_buttons_toolbar">На верхней панели</string>
+    <string name="home_buttons_menu">В меню</string>
+    <string name="home_buttons_empty">Нет включённых кнопок. Включите хотя бы одну, чтобы настроить расположение.</string>
     <string name="starting_cache">Запуск кэша хуков в WhatsApp. Это может занять некоторое время.</string>
     <string name="bridge_error">Сбой моста: включите системную структуру в Lsposed и перезагрузите устройство</string>
     <string name="disable_battery_optimization">Отключить оптимизацию батареи</string>

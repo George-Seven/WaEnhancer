@@ -381,8 +381,12 @@
     <string name="grant_media_read">منح قراءة الوسائط</string>
     <string name="grant_reading_of_contacts">منح قراءة جهات الاتصال</string>
     <string name="local_download">مكان التحميل</string>
-    <string name="show_menu_buttons_as_icons">إظهار أزرار القائمة كأيقونات</string>
-    <string name="show_menu_buttons_as_icons_sum">إظهار أزرار القائمة على الشاشة الرئيسية كأيقونات لتسهيل الوصول إليها</string>
+    <string name="home_buttons">ترتيب أزرار الشاشة الرئيسية</string>
+    <string name="home_buttons_sum">اختر ترتيب الأزرار وأيها يبقى في الشريط العلوي</string>
+    <string name="home_buttons_message">اسحب لتغيير الترتيب. فعّل الأزرار التي تريد إبقاءها في الشريط العلوي، وتنتقل البقية إلى القائمة.</string>
+    <string name="home_buttons_toolbar">في الشريط العلوي</string>
+    <string name="home_buttons_menu">في القائمة</string>
+    <string name="home_buttons_empty">لا توجد أزرار مفعّلة. فعّل زرًا واحدًا على الأقل لترتيبها.</string>
     <string name="starting_cache">بدء ربط ذاكرة التخزين المؤقت في واتساب. قد يستغرق ذلك بعض الوقت.</string>
     <string name="bridge_error">فشل الربط: تمكين إطار النظام في Lsposed وإعادة تشغيل الجهاز</string>
     <string name="disable_battery_optimization">تعطيل تحسين البطارية</string>

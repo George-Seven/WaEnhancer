@@ -390,8 +390,12 @@
     <string name="grant_media_read">Permitir acesso a fotos e vídeos</string>
     <string name="grant_reading_of_contacts">Permitir acesso aos contatos</string>
     <string name="local_download">Local de download das mídias</string>
-    <string name="show_menu_buttons_as_icons">Mostrar botões na tela inicial</string>
-    <string name="show_menu_buttons_as_icons_sum">Mostre os botões ativados no Wa Enhancer na barra superior da tela inicial do WhatsApp</string>
+    <string name="home_buttons">Organizar botões da tela inicial</string>
+    <string name="home_buttons_sum">Escolha a ordem dos botões e quais ficam na barra superior</string>
+    <string name="home_buttons_message">Arraste para mudar a ordem. Ative os botões que devem ficar na barra superior; os outros vão para o menu.</string>
+    <string name="home_buttons_toolbar">Na barra superior</string>
+    <string name="home_buttons_menu">No menu</string>
+    <string name="home_buttons_empty">Nenhum botão está ativado. Ative pelo menos um para organizar.</string>
     <string name="starting_cache">Iniciando hook cache no WhatsApp. Isso pode demorar um pouco.</string>
     <string name="bridge_error">Bridge Failed: Ative o Framework do Sistema no LSPosed e reinicie o dispositivo</string>
     <string name="disable_battery_optimization">Desativar otimização da bateria</string>
