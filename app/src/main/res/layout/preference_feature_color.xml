@@ -59,11 +59,25 @@
             android:textColor="?attr/colorOnSurfaceVariant" />
     </LinearLayout>
 
+    <ImageButton
+        android:id="@+id/reset_color"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="4dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/reset_color"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_restore"
+        android:stateListAnimator="@animator/preference_enabled_alpha"
+        android:tint="?attr/colorOnSurfaceVariant"
+        android:visibility="gone" />
+
     <FrameLayout
         android:id="@android:id/widget_frame"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="6dp"
         android:minWidth="36dp"
         android:minHeight="36dp"
         android:background="@drawable/preference_color_preview_ring"

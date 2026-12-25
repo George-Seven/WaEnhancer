@@ -39,7 +39,9 @@
     <string name="restart_whatsapp">Riavvia WhatsApp</string>
     <string name="conversation">Conversazione</string>
     <string name="primary_color">Colore primario</string>
+    <string name="primary_color_sum">Cambia il colore di risalto: pulsanti, icone ed evidenziazioni</string>
     <string name="background_color">Colore di sfondo</string>
+    <string name="background_color_sum">Cambia lo sfondo delle schermate e delle barre di WhatsApp</string>
     <string name="novaconfig">Nuovo stile Impostazioni</string>
     <string name="novaconfig_sum">Abilita il nuovo stile delle impostazioni, con la foto del profilo sulla barra degli strumenti della Home</string>
     <string name="novofiltro">Funzioni di ricerca</string>
@@ -55,7 +57,9 @@
     <string name="showbio_sum">Mostra la tua biografia sotto il titolo nella Home</string>
     <string name="showbio">Mostra Biografia</string>
     <string name="bubble_left">Bolla sinistra</string>
+    <string name="bubble_left_sum">Cambia il colore della bolla dei messaggi ricevuti</string>
     <string name="bubble_right">Bolla destra</string>
+    <string name="bubble_right_sum">Cambia il colore della bolla dei messaggi inviati</string>
     <string name="loading">Caricamento</string>
     <string name="imagequality">Immagini in qualità HD</string>
     <string name="imagequality_sum">Invia immagini in qualità HD per impostazione predefinita</string>
@@ -147,7 +151,7 @@
     <string name="chat">Chat</string>
     <string name="change_bubble_colors">Cambia colori bolla</string>
     <string name="change_blubble_color_sum">Cambia il colore della bolla nella schermata delle conversazioni</string>
-    <string name="default_color">Imposta il colore #00000000 come predefinito</string>
+    <string name="reset_color">Ripristina colore predefinito</string>
     <string name="enable_confirmation_to_send_sticker">Conferma prima di inviare sticker</string>
     <string name="enable_confirmation_to_send_sticker_sum">Mostra una finestra di dialogo prima di inviare gli sticker</string>
     <string name="increase_video_size_limit">Aumenta Limite Dimensione Video (MB)</string>
@@ -446,6 +450,7 @@
     <string name="view_seen_tick">Visualizza Spunte Visto</string>
     <string name="view_seen_tick_sum">Mostra un\'icona se la vista del messaggio è stata inviata al destinatario o è stata visualizzata una vista univoca</string>
     <string name="text_color">Colore Testo</string>
+    <string name="text_color_sum">Cambia il colore dei testi di WhatsApp</string>
     <string name="disable_the_proximity_sensor">Disattiva lo spegnimento dello schermo tramite sensore di prossimità</string>
     <string name="disable_the_proximity_sensor_sum">Disattivare lo spegnimento dello schermo tramite sensore di prossimità su tutto WhatsApp</string>
     <string name="disable_status_in_the_profile_photo">Disabilita lo Stato nella foto del profilo</string>
@@ -553,7 +558,9 @@
     <string name="native_floating_navigation">Navigazione flottante nativa</string>
     <string name="native_floating_navigation_sum">Attiva la barra inferiore flottante di WhatsApp, ancora in fase di rilascio (Android 11+)</string>
     <string name="native_floating_navigation_bg_color">Colore di sfondo</string>
+    <string name="native_floating_navigation_bg_color_sum">Cambia lo sfondo della barra flottante</string>
     <string name="native_floating_navigation_selection_color">Colore di selezione</string>
+    <string name="native_floating_navigation_selection_color_sum">Cambia l\'evidenziazione della scheda selezionata nella barra flottante</string>
     <string name="plugin_loading_starting">Preparazione delle funzioni dopo un aggiornamento…</string>
     <string name="plugin_loading_progress">Preparazione delle funzioni… %1$d/%2$d</string>
     <string name="plugin_loading_channel">Caricamento funzioni</string>
