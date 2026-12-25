@@ -83,9 +83,11 @@ class HomeFragment : BaseFragment() {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
 
         checkStateWpp(requireActivity())
-        // libxposed binds the framework service asynchronously, refresh once it connects.
-        YukiHook.Status.observeFrameworkService(viewLifecycleOwner.lifecycle) {
-            if (_binding != null) updateModuleStatus()
+        // libxposed binds the framework service asynchronously; on Xposed 82/93 status is synchronous.
+        runCatching {
+            YukiHook.Status.observeFrameworkService(viewLifecycleOwner.lifecycle) {
+                if (_binding != null) updateModuleStatus()
+            }
         }
 
         binding.rebootBtn.setOnClickListener { view ->

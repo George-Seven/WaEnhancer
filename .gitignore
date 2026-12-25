@@ -10,4 +10,6 @@
 local.properties
 key.jks
 key_base64.txt
+*.keystore
+.signing/
 /app/.project

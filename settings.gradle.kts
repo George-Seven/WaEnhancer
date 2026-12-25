@@ -19,6 +19,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://maven.aliyun.com/repository/public") {
+            content {
+                includeGroup("de.robv.android.xposed")
+            }
+        }
         maven("https://jitpack.io")
     }
 }

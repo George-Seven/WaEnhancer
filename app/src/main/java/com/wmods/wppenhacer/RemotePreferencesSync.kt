@@ -33,9 +33,15 @@ class RemotePreferencesSync(context: Context) {
 
     fun start() {
         localPreferences.registerOnSharedPreferenceChangeListener(preferenceListener)
-        YukiHook.Status.observeFrameworkService { available ->
-            serviceAvailable = available
-            if (available) enqueue(::syncAll)
+        try {
+            YukiHook.Status.observeFrameworkService { available ->
+                serviceAvailable = available
+                if (available) enqueue(::syncAll)
+            }
+        } catch (_: UnsupportedOperationException) {
+            // Xposed 82/93 uses New XSharedPreferences (MODE_WORLD_READABLE) instead of an IPC service.
+            serviceAvailable = YukiHook.Status.isModuleActive
+            if (serviceAvailable) enqueue(::syncAll)
         }
     }
 
@@ -86,8 +92,8 @@ class RemotePreferencesSync(context: Context) {
         }
     }
 
-    private companion object {
-        const val TAG = "WAE-RemotePrefs"
-        const val PREFERENCES_NAME = BuildConfig.APPLICATION_ID + "_preferences"
+    companion object {
+        private const val TAG = "WAE-RemotePrefs"
+        const val PREFERENCES_NAME = BuildConfig.APPLICATION_ID + "_xposed_preferences"
     }
 }

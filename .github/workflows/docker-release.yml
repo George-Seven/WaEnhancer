@@ -1,0 +1,76 @@
+name: Docker Build & Release (Legacy LSPosed)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish APKs to GitHub Releases'
+        type: boolean
+        default: true
+      unsigned:
+        description: 'Force truly unsigned APKs (also used automatically if no keystore secret is set)'
+        type: boolean
+        default: false
+
+jobs:
+  build-and-release:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Get version and SHA
+        id: vars
+        run: |
+          VERSION=$(grep 'versionName' app/build.gradle.kts | sed -n 's/.*versionName = "\([^ ]*\).*/\1/p')
+          SHA8=$(git rev-parse --short=8 HEAD)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "sha8=$SHA8" >> "$GITHUB_OUTPUT"
+          echo "tag=legacy-lsposed-$VERSION-$SHA8" >> "$GITHUB_OUTPUT"
+
+      - name: Configure signing or unsigned mode
+        id: signing
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [[ "${{ inputs.unsigned }}" == "true" || -z "$DEBUG_KEYSTORE_BASE64" ]]; then
+            echo "unsigned=1" >> "$GITHUB_OUTPUT"
+            echo "No keystore provided (or unsigned forced); building truly unsigned APKs."
+          else
+            mkdir -p .signing
+            printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 --decode > .signing/debug.keystore
+            echo "unsigned=0" >> "$GITHUB_OUTPUT"
+            echo "Loaded keystore into .signing/debug.keystore."
+          fi
+
+      - name: Build Docker builder image
+        run: make image
+
+      - name: Build WhatsApp and Business release APKs
+        run: make build-all WORKERS="$(nproc)" UNSIGNED="${{ steps.signing.outputs.unsigned }}"
+
+      - name: Run unit tests
+        run: make test WORKERS="$(nproc)"
+
+      - name: Upload APKs to Actions artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: WaEnhancer-${{ steps.vars.outputs.tag }}
+          path: |
+            app/build/outputs/apk/whatsapp/release/WaEnhancer*.apk
+            app/build/outputs/apk/business/release/WaEnhancer-Business*.apk
+
+      - name: Publish APKs to GitHub Release
+        if: ${{ inputs.publish_release }}
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ steps.vars.outputs.tag }}
+          name: WaEnhancer ${{ steps.vars.outputs.version }} (Legacy LSPosed)
+          body_path: changelog.txt
+          files: |
+            app/build/outputs/apk/whatsapp/release/WaEnhancer*.apk
+            app/build/outputs/apk/business/release/WaEnhancer-Business*.apk

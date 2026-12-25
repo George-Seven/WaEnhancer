@@ -8,7 +8,7 @@ import android.view.Window
 import android.view.WindowManager
 import com.highcapable.kavaref.KavaRef.Companion.resolve
 import com.highcapable.yukihookapi.YukiHook
-import com.highcapable.yukihookapi.annotation.xposed.YukiHookLibXposedEntry
+import com.highcapable.yukihookapi.annotation.xposed.YukiHookXposed82Entry
 import com.highcapable.yukihookapi.extension.kavaref.hook
 import com.highcapable.yukihookapi.extension.kavaref.hookAll
 import com.highcapable.yukihookapi.hook.factory.encase
@@ -22,12 +22,7 @@ import com.wmods.wppenhacer.xposed.core.FeatureLoader
 import com.wmods.wppenhacer.xposed.core.patch.GlobalResourceHooker
 import com.wmods.wppenhacer.xposed.downgrade.Patch
 
-@YukiHookLibXposedEntry(
-    minApiVersion = 101,
-    targetApiVersion = 101,
-    scope = ["com.whatsapp", "com.whatsapp.w4b", "system"],
-    hotReload = YukiHookLibXposedEntry.HotReload.NONE
-)
+@YukiHookXposed82Entry
 class WppXposed : YukiHookXposedModule {
 
     override fun onInit() {

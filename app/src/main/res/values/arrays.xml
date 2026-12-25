@@ -15,6 +15,12 @@
         <item>2.27.1.xx</item>
     </string-array>
 
+    <string-array name="scope">
+        <item>com.whatsapp</item>
+        <item>com.whatsapp.w4b</item>
+        <item>android</item>
+    </string-array>
+
 
     <string-array name="bottom_bar_mode_entries">
         <item>@string/bottom_bar_mode_default</item>

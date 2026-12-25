@@ -109,8 +109,12 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig =
-                if (signingConfigs["config"].storeFile != null) signingConfigs["config"] else signingConfigs["debug"]
+            val isUnsigned = project.findProperty("unsigned")?.toString()?.toBoolean() == true
+            signingConfig = when {
+                isUnsigned -> null
+                signingConfigs["config"].storeFile != null -> signingConfigs["config"]
+                else -> signingConfigs["debug"]
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -143,22 +147,24 @@ android {
 }
 
 androidComponents {
+    val isUnsigned = project.findProperty("unsigned")?.toString()?.toBoolean() == true
     onVariants { variant ->
         val appName = when (variant.flavorName) {
             "business" -> "WaEnhancer-Business"
             else -> "WaEnhancer"
         }
+        val suffix = if (isUnsigned && variant.buildType == "release") "-unsigned" else ""
         variant.outputs.forEach { output ->
-            output.outputFileName.set(output.versionName.map { "$appName-$it.apk" })
+            output.outputFileName.set(output.versionName.map { "$appName-$it$suffix.apk" })
         }
 
-        // Hotfix: YukiHookAPI's KSP generates META-INF/xposed/*, so the java resource
-        // merge task must run after it or the entrypoint is missing.
+        // Hotfix: YukiHookAPI's KSP generates assets/xposed_init, so the asset and
+        // java resource merge tasks must run after it or the entrypoint is missing.
         val cap = variant.name.replaceFirstChar { c ->
             if (c.isLowerCase()) c.titlecase(Locale.getDefault()) else c.toString()
         }
         val kspTask = "ksp${cap}Kotlin"
-        tasks.matching { it.name == "merge${cap}JavaResource" }.configureEach {
+        tasks.matching { it.name == "merge${cap}Assets" || it.name == "merge${cap}JavaResource" }.configureEach {
             dependsOn(kspTask)
         }
     }
@@ -175,10 +181,10 @@ dependencies {
     implementation(libs.colorpicker)
     implementation(libs.dexkit)
     implementation(libs.flatbuffers)
-    compileOnly(libs.libxposed.api)
+    compileOnly(libs.xposed.legacy)
     implementation(platform(libs.yukihook.bom))
     implementation(libs.yukihook.core)
-    implementation(libs.yukihook.runtime.libxposed)
+    implementation(libs.yukihook.runtime.xposed82)
     implementation(libs.yukihook.extension.kavaref)
     implementation(libs.kavaref.core)
     implementation(libs.kavaref.extension)

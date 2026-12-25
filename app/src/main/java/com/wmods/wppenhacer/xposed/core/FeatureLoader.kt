@@ -16,6 +16,7 @@ import com.highcapable.yukihookapi.hook.entity.YukiBaseHooker
 import com.wmods.wppenhacer.App
 import com.wmods.wppenhacer.BuildConfig
 import com.wmods.wppenhacer.R
+import com.wmods.wppenhacer.RemotePreferencesSync
 import com.wmods.wppenhacer.UpdateChecker
 import com.wmods.wppenhacer.xposed.core.components.AlertDialogWpp
 import com.wmods.wppenhacer.xposed.core.components.FMessageWpp
@@ -120,7 +121,7 @@ object FeatureLoader : YukiBaseHooker() {
     }
 
     private fun createPreferences(application: Application): SharedPreferences =
-        RemotePrefs(application, preferences("${BuildConfig.APPLICATION_ID}_preferences"))
+        RemotePrefs(application, preferences(RemotePreferencesSync.PREFERENCES_NAME))
             .also { RemotePrefs.instance = it }
 
     private fun supportedVersionsRes(application: Application) =

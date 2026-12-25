@@ -31,8 +31,9 @@
         *;
 }
 
-# Xposed Init entrypoints
+# Xposed Init entrypoints and YukiHook Xposed 82 module status class
 -keep class com.wmods.wppenhacer.WppXposed* { *; }
+-keep class com.highcapable.yukihookapi.hook.xposed.bridge.status.YukiHookLegacyModuleStatus_Impl* { *; }
 
 # jStyleParser (CustomView CSS): CSSFactory loads its default implementations with
 # Class.forName and calls getInstance() / the no-arg constructor reflectively
