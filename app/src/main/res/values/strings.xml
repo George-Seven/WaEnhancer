@@ -437,6 +437,12 @@
     <string name="custom_privacy_per_contact_sum">Activate the custom privacy button on the contact information screen</string>
     <string name="transcription_provider">Transcription Provider</string>
     <string name="transcription_provider_sum">Choose the AI service for audio transcription</string>
+    <string name="auto_transcription">Automatic transcription</string>
+    <string name="auto_transcription_sum">Transcribe every voice message as soon as it is downloaded or sent. Each audio is sent to the selected provider and uses your API quota</string>
+    <string name="transcription_failed">Transcription failed: %s</string>
+    <string name="transcription_invalid_api_key">Invalid API key. Check the transcription key in WAE settings.</string>
+    <string name="transcription_network_error">network error</string>
+    <string name="transcription_timeout_error">the server took too long to respond</string>
     <string name="assemblyai">Enable AssemblyAI</string>
     <string name="assemblyai_sum">Replaces the default Whatsapp transcription with AssemblyAI</string>
     <string name="assemblyai_key">AssemblyAI API Key</string>

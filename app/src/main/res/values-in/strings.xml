@@ -415,6 +415,12 @@ Harap gunakan versi WhatsApp yang didukung!</string>
     <string name="custom_privacy_per_contact_sum">Tampilkan tombol privasi khusus di layar informasi kontak</string>
     <string name="transcription_provider">Penyedia Transkripsi</string>
     <string name="transcription_provider_sum">Pilih layanan AI untuk transkripsi audio</string>
+    <string name="auto_transcription">Transkripsi otomatis</string>
+    <string name="auto_transcription_sum">Transkripsikan setiap pesan suara segera setelah diunduh atau dikirim. Setiap audio dikirim ke penyedia yang dipilih dan memakai kuota API Anda</string>
+    <string name="transcription_failed">Transkripsi gagal: %s</string>
+    <string name="transcription_invalid_api_key">Kunci API tidak valid. Periksa kunci transkripsi di pengaturan WAE.</string>
+    <string name="transcription_network_error">kesalahan jaringan</string>
+    <string name="transcription_timeout_error">server terlalu lama merespons</string>
     <string name="assemblyai">Aktifkan AssemblyAI</string>
     <string name="assemblyai_sum">Ganti transkripsi bawaan WhatsApp dengan AssemblyAI</string>
     <string name="assemblyai_key">Kunci API AssemblyAI</string>

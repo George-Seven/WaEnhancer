@@ -2576,6 +2576,185 @@ object Unobfuscator {
         }
     }
 
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadShouldAutoTranscribeMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            bridge.findMethod {
+                matcher {
+                    returnType = "boolean"
+                    paramCount = 1
+                    usingEqStrings("wa:ptt_transcription_chat_trust_evaluated")
+                }
+            }.singleOrNull()?.getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionNeedsModelMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            val configClass = loadShouldAutoTranscribeMethod(classLoader).declaringClass
+            bridge.findMethod {
+                matcher {
+                    declaredClass(configClass.name)
+                    returnType = "boolean"
+                    paramCount = 0
+                    anyOf {
+                        match {
+                            addInvoke { usingEqStrings("PttTranscriptionConfig/unknown engine id ") }
+                            addInvoke {
+                                declaredClass("java.lang.Number")
+                                name = "intValue"
+                            }
+                        }
+                        match {
+                            addInvoke {
+                                addInvoke { usingEqStrings("PttTranscriptionConfig/unknown engine id ") }
+                            }
+                            addInvoke {
+                                declaredClass("java.lang.Enum")
+                                name = "ordinal"
+                            }
+                        }
+                    }
+                }
+            }.singleOrNull()?.getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionEnabledMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            val configClass = loadShouldAutoTranscribeMethod(classLoader).declaringClass
+            bridge.findMethod {
+                matcher {
+                    declaredClass(configClass.name)
+                    returnType = "boolean"
+                    paramCount = 0
+                    usingEqStrings("voice_message_transcription_enabled")
+                }
+            }.singleOrNull()?.getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionEligibleMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            val configClass = loadShouldAutoTranscribeMethod(classLoader).declaringClass
+            bridge.findMethod {
+                matcher {
+                    declaredClass(configClass.name)
+                    returnType = "boolean"
+                    paramTypes(null, "boolean")
+                    usingEqStrings("voice_message_transcription_enabled")
+                }
+            }.singleOrNull()?.getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionRequestConstructor(classLoader: ClassLoader): Constructor<*> {
+        return UnobfuscatorCache.getInstance().getConstructor(classLoader) {
+            val shouldAutoTranscribe =
+                DexSignUtil.getMethodDescriptor(loadShouldAutoTranscribeMethod(classLoader))
+            bridge.findMethod {
+                matcher {
+                    name = "<init>"
+                    declaredClass { usingEqStrings(", isAutomaticTranscription=") }
+                    addCaller { addInvoke(shouldAutoTranscribe) }
+                }
+            }.singleOrNull()?.getConstructorInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionEnqueueMethod(classLoader: ClassLoader): Method {
+        return UnobfuscatorCache.getInstance().getMethod(classLoader) {
+            val shouldAutoTranscribe =
+                DexSignUtil.getMethodDescriptor(loadShouldAutoTranscribeMethod(classLoader))
+            val requestClass = loadTranscriptionRequestConstructor(classLoader).declaringClass
+            listOfNotNull(requestClass, requestClass.superclass)
+                .filter { it != Any::class.java }
+                .firstNotNullOfOrNull { requestType ->
+                    bridge.findMethod {
+                        matcher {
+                            returnType = "void"
+                            paramTypes(requestType.name)
+                            addCaller { addInvoke(shouldAutoTranscribe) }
+                        }
+                    }.singleOrNull { it.isMethod }
+                }?.getMethodInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadFmessageStatusField(classLoader: ClassLoader): Field {
+        return UnobfuscatorCache.getInstance().getField(classLoader) {
+            val fMessageClass = loadFMessageClass(classLoader).name
+            val methodData = bridge.findMethod {
+                matcher {
+                    usingStrings("FMessage/setStatus/")
+                }
+            }.singleOrNull()
+                ?: throw NoSuchFieldException("FmessageStatus Field not found")
+
+            val fields = methodData.usingFields
+            val intName = Int::class.java.name
+            for (ufield in fields) {
+                val field = ufield.field
+                if (field.declaredClassName == fMessageClass && field.typeName == intName) {
+                    return@getField field.getFieldInstance(classLoader)
+                }
+            }
+            throw NoSuchFieldException("FmessageStatus Field not found")
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadTranscriptionTextField(classLoader: ClassLoader): Field {
+        return UnobfuscatorCache.getInstance().getField(classLoader) {
+            val method = findFirstMethodUsingStrings(
+                classLoader,
+                StringMatchType.Contains,
+                "TranscriptionManager/updateTranscription failed: transcriptions can only be updated"
+            ) ?: throw NoSuchMethodException("UpdateTranscription method not found")
+            bridge.getMethodData(method)?.usingFields.orEmpty()
+                .filter { it.usingType.isWrite() && it.field.typeName == String::class.java.name }
+                .map { it.field }
+                .distinctBy { it.descriptor }
+                .singleOrNull()?.getFieldInstance(classLoader)
+        }
+    }
+
+    @JvmStatic
+    @Throws(Exception::class)
+    fun loadMessageChangedNotifyMethods(classLoader: ClassLoader): Array<Method> {
+        return UnobfuscatorCache.getInstance().getMethods(classLoader) {
+            val fMessageName = loadFMessageClass(classLoader).name
+            val notify = bridge.findMethod {
+                matcher {
+                    paramTypes(fMessageName, "int")
+                    returnType = "void"
+                    usingStrings("MessageObservers/notifyMessageChanged ")
+                }
+            }.singleOrNull()?.getMethodInstance(classLoader)
+                ?: throw NoSuchMethodException("NotifyMessageChanged method not found")
+            val bulk = notify.declaringClass.declaredMethods.singleOrNull {
+                it.returnType == Void.TYPE && it.parameterTypes.contentEquals(
+                    arrayOf(Collection::class.java, Int::class.javaPrimitiveType)
+                )
+            }
+            listOfNotNull(notify, bulk).toTypedArray()
+        }
+    }
+
     @Throws(Exception::class)
     @JvmStatic
     fun loadCheckSupportLanguage(classLoader: ClassLoader): Method {

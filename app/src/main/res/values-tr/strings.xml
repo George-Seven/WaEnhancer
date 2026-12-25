@@ -407,6 +407,12 @@
     <string name="custom_privacy_per_contact_sum">Kişi bilgileri ekranında özel gizlilik düğmesini etkinleştirin</string>
     <string name="transcription_provider">Transkript Sağlayıcısı</string>
     <string name="transcription_provider_sum">Sesli mesaj transkripti için Yapay Zeka servisini seçin</string>
+    <string name="auto_transcription">Otomatik transkript</string>
+    <string name="auto_transcription_sum">Her sesli mesajı indirilir indirilmez veya gönderilir gönderilmez yazıya dök. Her ses seçilen sağlayıcıya gönderilir ve API kotanızı kullanır</string>
+    <string name="transcription_failed">Transkripsiyon başarısız: %s</string>
+    <string name="transcription_invalid_api_key">Geçersiz API anahtarı. WAE ayarlarındaki transkripsiyon anahtarını kontrol edin.</string>
+    <string name="transcription_network_error">ağ hatası</string>
+    <string name="transcription_timeout_error">sunucunun yanıt vermesi çok uzun sürdü</string>
     <string name="assemblyai">AssemblyAI\'yi Etkinleştir</string>
     <string name="assemblyai_sum">Varsayılan WhatsApp transkripsiyonunu AssemblyAI ile değiştirir</string>
     <string name="assemblyai_key">AssemblyAI API Anahtarı</string>

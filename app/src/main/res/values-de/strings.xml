@@ -407,6 +407,12 @@
     <string name="custom_privacy_per_contact_sum">Aktivieren Sie die benutzerdefinierte Privatsphäre-Taste auf dem Kontaktinformationsbildschirm</string>
     <string name="transcription_provider">Transkription Anbieter</string>
     <string name="transcription_provider_sum">Wählen Sie den KI-Dienst für Audio-Transkription</string>
+    <string name="auto_transcription">Automatische Transkription</string>
+    <string name="auto_transcription_sum">Jede Sprachnachricht transkribieren, sobald sie heruntergeladen oder gesendet wurde. Jede Aufnahme wird an den ausgewählten Anbieter gesendet und verbraucht dein API-Kontingent</string>
+    <string name="transcription_failed">Transkription fehlgeschlagen: %s</string>
+    <string name="transcription_invalid_api_key">Ungültiger API-Schlüssel. Überprüfe den Transkriptionsschlüssel in den WAE-Einstellungen.</string>
+    <string name="transcription_network_error">Netzwerkfehler</string>
+    <string name="transcription_timeout_error">der Server hat zu lange nicht geantwortet</string>
     <string name="assemblyai">AssemblyAI aktivieren</string>
     <string name="assemblyai_sum">Ersetzt die Standard-Whatsapp-Transkription durch AssemblyAI</string>
     <string name="assemblyai_key">AssemblyAI-API-Schlüssel</string>

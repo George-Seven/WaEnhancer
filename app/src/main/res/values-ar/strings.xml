@@ -407,6 +407,12 @@
     <string name="custom_privacy_per_contact_sum">قم بتنشيط الخصوصية المخصص على شاشة معلومات الاتصال</string>
     <string name="transcription_provider">مزود خدمات النسخ</string>
     <string name="transcription_provider_sum">اختر خدمة الذكاء الاصطناعي للنسخ الصوتي</string>
+    <string name="auto_transcription">النسخ التلقائي</string>
+    <string name="auto_transcription_sum">نسخ كل رسالة صوتية فور تنزيلها أو إرسالها. يُرسل كل مقطع صوتي إلى المزوّد المحدد ويستهلك من حصة API الخاصة بك</string>
+    <string name="transcription_failed">فشل النسخ: %s</string>
+    <string name="transcription_invalid_api_key">مفتاح API غير صالح. تحقق من مفتاح النسخ في إعدادات WAE.</string>
+    <string name="transcription_network_error">خطأ في الشبكة</string>
+    <string name="transcription_timeout_error">استغرق الخادم وقتًا طويلاً للرد</string>
     <string name="assemblyai">تمكين(AssemblyAI)</string>
     <string name="assemblyai_sum">استبدال النسخ الافتراضي لـ WhatsApp بـ AssemblyAI</string>
     <string name="assemblyai_key">مفتاح واجهة برمجة تطبيقات AssemblyAI</string>

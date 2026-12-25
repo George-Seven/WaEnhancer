@@ -937,6 +937,11 @@ object FeatureCatalog {
             "text"
         )
         add(
+            catalog, context, "auto_transcription", R.string.auto_transcription,
+            R.string.auto_transcription_sum, category, fragment, null,
+            "transcription", "automatic", "voice", "audio"
+        )
+        add(
             catalog,
             context,
             "transcription_provider",

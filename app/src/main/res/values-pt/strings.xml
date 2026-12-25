@@ -416,6 +416,12 @@
     <string name="custom_privacy_per_contact_sum">Ative o botão de privacidade personalizado na tela de informações de contato</string>
     <string name="transcription_provider">Provedor de transcrição</string>
     <string name="transcription_provider_sum">Escolha o serviço de IA para transcrição de áudio</string>
+    <string name="auto_transcription">Transcrição automática</string>
+    <string name="auto_transcription_sum">Transcreve cada mensagem de voz assim que é baixada ou enviada. Cada áudio é enviado ao provedor selecionado e consome sua cota de API</string>
+    <string name="transcription_failed">Falha na transcrição: %s</string>
+    <string name="transcription_invalid_api_key">Chave de API inválida. Verifique a chave de transcrição nas configurações do WAE.</string>
+    <string name="transcription_network_error">erro de rede</string>
+    <string name="transcription_timeout_error">o servidor demorou demais para responder</string>
     <string name="assemblyai">Ativar AssemblyAI</string>
     <string name="assemblyai_sum">Substitui a transcrição padrão do WhatsApp por AssemblyAI</string>
     <string name="assemblyai_key">Chave da API do AssemblyAI</string>

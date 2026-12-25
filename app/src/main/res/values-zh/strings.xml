@@ -404,6 +404,12 @@
     <string name="custom_privacy_per_contact_sum">在联系人详情界面上添加自定义隐私设置按钮</string>
     <string name="transcription_provider">Transcription Provider</string>
     <string name="transcription_provider_sum">Choose the AI service for audio transcription</string>
+    <string name="auto_transcription">自动转录</string>
+    <string name="auto_transcription_sum">语音消息下载或发送后立即转录。每段音频都会发送给所选的服务商，并消耗你的 API 配额</string>
+    <string name="transcription_failed">转录失败：%s</string>
+    <string name="transcription_invalid_api_key">API 密钥无效。请在 WAE 设置中检查转录密钥。</string>
+    <string name="transcription_network_error">网络错误</string>
+    <string name="transcription_timeout_error">服务器响应时间过长</string>
     <string name="assemblyai">启用 AssemblyAI</string>
     <string name="assemblyai_sum">使用 AssemblyAI 替换 Whatsapp 默认的语音转文字</string>
     <string name="assemblyai_key">AssemblyAI API 密钥</string>
