@@ -544,7 +544,7 @@ class AntiRevoke(loader: ClassLoader, preferences: SharedPreferences) :
         when (antirevokeValue) {
             1 -> decorateDateText(dateTextView)
 
-            2 -> {
+            else -> {
                 val drawable = Utils.application.getDrawable(R.drawable.deleted) ?: return
                 drawable.setBounds(0, 0, drawable.intrinsicWidth, drawable.intrinsicHeight)
                 val drawables = dateTextView.compoundDrawables
